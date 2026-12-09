@@ -1,0 +1,10 @@
+[package]
+name = "YOUR_WASMER_USERNAME/civsim-admin"
+version = "0.1.0"
+description = "CivSim Federation RBAC Admin Portal (Static Next.js Export)"
+
+[dependencies]
+"wasmer/static-web-server" = "^1"
+
+[fs]
+"out" = "."

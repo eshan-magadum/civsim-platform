@@ -1,0 +1,23 @@
+{
+  "name": "@civsim/db",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "db:generate": "prisma generate --schema=prisma/schema.prisma",
+    "db:generate:pg": "prisma generate --schema=prisma/schema.postgres.prisma",
+    "db:push": "prisma db push --schema=prisma/schema.prisma --skip-generate",
+    "db:push:pg": "prisma db push --schema=prisma/schema.postgres.prisma --skip-generate",
+    "db:seed": "tsx src/seed.ts"
+  },
+  "dependencies": {
+    "@civsim/shared": "*",
+    "@prisma/client": "5.22.0"
+  },
+  "devDependencies": {
+    "prisma": "5.22.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

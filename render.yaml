@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: civsim-api
+    runtime: node
+    plan: free
+    buildCommand: >-
+      npm install &&
+      npm run db:generate:pg --workspace=@civsim/db &&
+      npm run build --workspace=@civsim/shared &&
+      npm run build --workspace=@civsim/db &&
+      npm run build --workspace=@civsim/api
+    startCommand: >-
+      npm run db:push:pg --workspace=@civsim/db &&
+      npm run db:seed --workspace=@civsim/db &&
+      node apps/api/dist/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: COOKIE_SECRET
+        generateValue: true

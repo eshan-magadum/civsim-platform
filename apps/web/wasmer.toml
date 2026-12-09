@@ -1,0 +1,10 @@
+[package]
+name = "YOUR_WASMER_USERNAME/civsim-web"
+version = "0.1.0"
+description = "CivSim Federation Player Web App (Static Next.js Export)"
+
+[dependencies]
+"wasmer/static-web-server" = "^1"
+
+[fs]
+"out" = "."

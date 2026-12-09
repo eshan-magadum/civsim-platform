@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0d0b09;
+  color: #f5efe8;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel,
+.fintech-card {
+  background: linear-gradient(160deg, rgba(28, 22, 18, 0.94) 0%, rgba(19, 15, 12, 0.98) 100%);
+  border: 1px solid rgba(255, 226, 200, 0.08);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+}
+
+.copper-glow-card {
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(234, 109, 47, 0.28) 0%, rgba(234, 109, 47, 0.06) 45%, rgba(23, 19, 16, 0.98) 100%);
+  border: 1px solid rgba(234, 109, 47, 0.22);
+  box-shadow: 0 24px 60px -24px rgba(234, 109, 47, 0.22);
+}
+
+.mint-glow-pill {
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.25), rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.avatar-stage {
+  perspective: 900px;
+}
+
+.avatar-card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+
+.avatar-card-3d:hover {
+  transform: rotateY(10deg) rotateX(4deg) scale(1.02);
+}

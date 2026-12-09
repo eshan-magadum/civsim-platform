@@ -1,0 +1,6 @@
+kind: wasmer.io/App.v0
+name: civsim-admin
+owner: YOUR_WASMER_USERNAME
+package: YOUR_WASMER_USERNAME/civsim-admin
+cdn_cache:
+  enabled: true

@@ -1,0 +1,26 @@
+{
+  "name": "civsim-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web,admin -c blue,green,magenta \"npm run dev --workspace=@civsim/api\" \"npm run dev --workspace=@civsim/web\" \"npm run dev --workspace=@civsim/admin\"",
+    "build": "npm run build --workspace=@civsim/shared && npm run build --workspace=@civsim/db && npm run build --workspace=@civsim/api && npm run build --workspace=@civsim/web && npm run build --workspace=@civsim/admin",
+    "build:wasmer": "node scripts/build-wasmer.mjs",
+    "test": "npm test --workspace=@civsim/api",
+    "db:generate": "npm run db:generate --workspace=@civsim/db",
+    "db:push": "npm run db:push --workspace=@civsim/db",
+    "db:seed": "npm run db:seed --workspace=@civsim/db"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
